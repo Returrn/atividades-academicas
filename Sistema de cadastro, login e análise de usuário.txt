@@ -1,0 +1,80 @@
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char nome[50], email[50], senha[20], loginEmail[50], loginSenha[20];
+    int idade, opcao = 0;
+
+    printf("Nome Completo: ");
+    fgets(nome, sizeof(nome), stdin);
+    nome[strcspn(nome, "\n")] = '\0';
+
+    printf("E-mail: ");
+    fgets(email, sizeof(email), stdin);
+    email[strcspn(email, "\n")] = '\0';
+
+    printf("Senha: ");
+    fgets(senha, sizeof(senha), stdin);
+    senha[strcspn(senha, "\n")] = '\0';
+
+    printf("Idade: ");
+    scanf("%d", &idade);
+    getchar();
+
+    while (opcao != 5) {
+        printf("\n1 - Mostrar Dados");
+        printf("\n2 - Analisar Nome");
+        printf("\n3 - Validar E-mail");
+        printf("\n4 - Fazer Login");
+        printf("\n5 - Sair");
+        printf("\nEscolha: ");
+        scanf("%d", &opcao);
+        getchar();
+
+        switch (opcao) {
+            case 1:
+                printf("\nNome: %s", nome);
+                printf("\nE-mail: %s", email);
+                printf("\nIdade: %d", idade);
+                printf("\nSituacao: %s\n", (idade >= 18) ? "Maior de idade" : "Menor de idade");
+                break;
+
+            case 2:
+                printf("\nO nome tem %d caracteres.\n", (int)strlen(nome));
+                break;
+
+            case 3:
+                if (strstr(email, "@") != NULL && strstr(email, ".com") != NULL) {
+                    printf("\nE-mail aparentemente VALIDO.\n");
+                } else {
+                    printf("\nE-mail INVALIDO.\n");
+                }
+                break;
+
+            case 4:
+                printf("\nDigite o e-mail: ");
+                fgets(loginEmail, sizeof(loginEmail), stdin);
+                loginEmail[strcspn(loginEmail, "\n")] = '\0';
+
+                printf("Digite a senha: ");
+                fgets(loginSenha, sizeof(loginSenha), stdin);
+                loginSenha[strcspn(loginSenha, "\n")] = '\0';
+
+                if (strcmp(email, loginEmail) == 0 && strcmp(senha, loginSenha) == 0) {
+                    printf("\nLOGIN REALIZADO COM SUCESSO!\n");
+                } else {
+                    printf("\nE-mail ou Senha incorretos.\n");
+                }
+                break;
+
+            case 5:
+                printf("\nSaindo do sistema... Ate logo!\n");
+                break;
+
+            default:
+                printf("\nOpcao invalida!\n");
+        }
+    }
+
+    return 0;
+}

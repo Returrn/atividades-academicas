@@ -1,0 +1,81 @@
+#include <stdio.h>
+
+int main() {
+    float notas[5][3];
+    float somaCliente, somaCriterio;
+    float mediaCriterio[3];
+    int abaixoDe5 = 0;
+
+    for (int i = 0; i < 5; i++) {
+        printf("\n- Cliente %d -\n", i+1);
+        for (int j = 0; j < 3; j++) {
+            if (j == 0) printf("Nota de QUALIDADE: ");
+            else if (j == 1) printf("Nota de PRECO: ");
+            else printf("Nota de ATENDIMENTO: ");
+
+            scanf("%f", &notas[i][j]);
+
+            if (notas[i][j] < 5) abaixoDe5++;
+        }
+    }
+
+    printf("\n Matriz de notas \n");
+    printf("Cliente | Qualidade | Preco | Atendimento\n");
+    for (int i = 0; i < 5; i++) {
+        printf("   %d    |", i+1);
+        for (int j = 0; j < 3; j++) {
+            printf("   %5.1f  |", notas[i][j]);
+        }
+        printf("\n");
+    }
+
+    printf("\n Media por cliente \n");
+    for (int i = 0; i < 5; i++) {
+        somaCliente = 0;
+        for (int j = 0; j < 3; j++) {
+            somaCliente += notas[i][j];
+        }
+        float media = somaCliente / 3;
+        printf("Cliente %d: %.2f - ", i+1, media);
+        if (media >= 7)
+            printf("Satisfeito\n");
+        else
+            printf("Insatisfeito\n");
+    }
+
+    printf("\n Media por criterio \n");
+    for (int j = 0; j < 3; j++) {
+        somaCriterio = 0;
+        for (int i = 0; i < 5; i++) {
+            somaCriterio += notas[i][j];
+        }
+        mediaCriterio[j] = somaCriterio / 5;
+
+        if (j == 0) printf("Qualidade: %.2f\n", mediaCriterio[j]);
+        else if (j == 1) printf("Preco: %.2f\n", mediaCriterio[j]);
+        else printf("Atendimento: %.2f\n", mediaCriterio[j]);
+    }
+
+    int melhor = 0, pior = 0;
+    for (int j = 1; j < 3; j++) {
+        if (mediaCriterio[j] > mediaCriterio[melhor]) melhor = j;
+        if (mediaCriterio[j] < mediaCriterio[pior]) pior = j;
+    }
+
+    printf("\n Melhor e pior criterio \n");
+    printf("Melhor criterio: ");
+    if (melhor == 0) printf("Qualidade");
+    else if (melhor == 1) printf("Preco");
+    else printf("Atendimento");
+    printf(" (%.2f)\n", mediaCriterio[melhor]);
+
+    printf("Pior criterio: ");
+    if (pior == 0) printf("Qualidade");
+    else if (pior == 1) printf("Preco");
+    else printf("Atendimento");
+    printf(" (%.2f)\n", mediaCriterio[pior]);
+
+    printf("\nTotal de notas menores que 5: %d\n", abaixoDe5);
+
+    return 0;
+}

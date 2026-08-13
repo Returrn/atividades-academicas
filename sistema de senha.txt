@@ -1,0 +1,30 @@
+#include <stdio.h>
+
+int main() {
+    int senha = 1234;
+    int tentativas = 0;
+    int limite = 3;
+    int senha_digitada;
+    
+    while (tentativas < limite) {
+        printf("Digite a senha: ");
+        scanf("%d", &senha_digitada);
+
+        if (senha_digitada == senha) {
+            printf("Acesso permitido!\n");
+            return 0;
+        } else {
+            tentativas++;
+            
+            if (tentativas < limite) {
+                printf("Senha incorreta! Você ainda tem %d tentativa(s) restante(s).\n", limite - tentativas);
+            } else {
+                printf("Senha incorreta!\n");
+            }
+        }
+    }
+
+    printf("Conta bloqueada!\n");
+
+    return 1;
+}

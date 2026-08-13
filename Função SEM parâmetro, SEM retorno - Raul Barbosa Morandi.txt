@@ -1,0 +1,13 @@
+#include <stdio.h>
+
+float converter(float celsius) {
+    return (celsius * 9.0 / 5.0) + 32;
+}
+
+int main() {
+    float c;
+    printf("Digite a temperatura em Celsius: ");
+    scanf("%f", &c);
+    printf("Fahrenheit: %.2f\n", converter(c));
+    return 0;
+}

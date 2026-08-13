@@ -1,0 +1,40 @@
+#include <stdio.h>
+
+int main() {
+    int qtd_operacoes, opcao;
+    float n1, n2;
+
+    printf("Quantas operacoes o usuario deseja realizar? ");
+    scanf("%d", &qtd_operacoes);
+
+    for (int i = 1; i <= qtd_operacoes; i++) {
+        printf("\n OPERACAO %d \n", i);
+        printf("1 - SOMAR DOIS NUMEROS\n");
+        printf("2 - SUBTRAIR DOIS NUMEROS\n");
+        printf("3 - MULTIPLICAR DOIS NUMEROS\n");
+        printf("Escolha a opcao: ");
+        scanf("%d", &opcao);
+
+        printf("Digite o primeiro numero: ");
+        scanf("%f", &n1);
+        printf("Digite o segundo numero: ");
+        scanf("%f", &n2);
+
+        switch (opcao) {
+            case 1:
+                printf("Resultado da Soma: %.2f\n", n1 + n2);
+                break;
+            case 2:
+                printf("Resultado da Subtracao: %.2f\n", n1 - n2);
+                break;
+            case 3:
+                printf("Resultado da Multiplicacao: %.2f\n", n1 * n2);
+                break;
+            default:
+                printf("Opcao invalida!\n");
+                break;
+        }
+    }
+
+    return 0;
+}

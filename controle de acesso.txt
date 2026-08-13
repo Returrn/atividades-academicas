@@ -1,0 +1,20 @@
+#include <stdio.h>
+
+int main() {
+    int senha_digitada;
+    const int SENHA_CORRETA = 4321;
+
+    printf("Digite a senha de acesso: ");
+    
+    while (scanf("%d", &senha_digitada) == 0 || senha_digitada != SENHA_CORRETA) {
+        
+        
+        while (getchar() != '\n'); 
+
+        printf("Senha Incorreta ou formato invalido! Tente novamente: ");
+    }
+
+    printf("ACESSO LIBERADO\n");
+
+    return 0;
+}

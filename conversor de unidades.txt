@@ -1,0 +1,34 @@
+#include <stdio.h>
+
+int main() {
+    int opcao;
+    float metros, resultado;
+    
+    printf("Escolha uma opção:\n");
+    printf("1 - Metros para Centímetros\n");
+    printf("2 - Metros para Milímetros\n");
+    printf("3 - Metros para Quilômetros\n");
+    scanf("%d", &opcao);
+    
+    printf("Digite o valor em metros: ");
+    scanf("%f", &metros);
+    
+    switch(opcao) {
+        case 1:
+            resultado = metros * 100;
+            printf("%.2f metros = %.2f centímetros\n", metros, resultado);
+            break;
+        case 2:
+            resultado = metros * 1000;
+            printf("%.2f metros = %.2f milímetros\n", metros, resultado);
+            break;
+        case 3:
+            resultado = metros / 1000;
+            printf("%.2f metros = %.2f quilômetros\n", metros, resultado);
+            break;
+        default:
+            printf("Opção inválida!\n");
+    }
+    
+    return 0;
+}

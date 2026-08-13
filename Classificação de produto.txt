@@ -1,0 +1,17 @@
+#include <stdio.h>
+int main() {
+    char nome[50];
+    float preco;
+    printf("Digite o nome do produto: ");
+    scanf("%s", nome);
+    printf("Digite o preço do produto: ");
+    scanf("%f", &preco);
+    if (preco < 20) {
+        printf("O produto %s é classificado como: PRODUTO BARATO", nome);
+    } else if (preco >= 20 && preco <= 100) {
+        printf("O Produto %s é classificado como: PRODUTO COM PREÇO MÉDIO", nome);
+    } else {
+        printf("O produto %s é classificado como: PRODUTO CARO", nome);
+    }
+    return 0;
+}

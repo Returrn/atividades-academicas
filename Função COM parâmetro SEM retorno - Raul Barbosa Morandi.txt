@@ -1,0 +1,31 @@
+#include <stdio.h>
+
+void mostrarMenu() {
+    printf("1 - Residencial\n");
+    printf("2 - Comercial\n");
+    printf("3 - Industrial\n");
+}
+
+float calcularConta(float consumo, int tipo) {
+    float valor = 0;
+    switch (tipo) {
+        case 1: valor = consumo * 0.75; break;
+        case 2: valor = consumo * 0.90; break;
+        case 3: valor = consumo * 1.20; break;
+    }
+    return valor;
+}
+
+int main() {
+    float consumo;
+    int tipo;
+
+    mostrarMenu();
+    printf("Consumo (kWh): ");
+    scanf("%f", &consumo);
+    printf("Tipo: ");
+    scanf("%d", &tipo);
+
+    printf("Valor da conta: R$ %.2f\n", calcularConta(consumo, tipo));
+    return 0;
+}

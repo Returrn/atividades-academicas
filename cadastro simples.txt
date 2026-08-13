@@ -1,0 +1,21 @@
+#include <stdio.h>
+
+int main() {
+    
+    char nome[50];
+    int idade;
+    float altura;
+
+    printf("NOME: ");
+    scanf("%s", nome); 
+
+    printf("IDADE: ");
+    scanf("%d", &idade); 
+
+    printf("ALTURA: ");
+    scanf("%f", &altura);
+
+    printf("\nOLA, %s! VOCE TEM %d ANOS E %.2f M DE ALTURA\n", nome, idade, altura);
+
+    return 0;
+}

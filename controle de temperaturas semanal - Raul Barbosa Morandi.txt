@@ -1,0 +1,53 @@
+#include <stdio.h>
+
+int main() {
+    float temp[4][3];
+    float somaDia, somaHora;
+    float maior = -9999, menor = 9999;
+    int alerta = 0;
+
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 3; j++) {
+            printf("Digite a temperatura do dia %d, horario %d: ", i+1, j+1);
+            scanf("%f", &temp[i][j]);
+
+            if (temp[i][j] > maior) maior = temp[i][j];
+            if (temp[i][j] < menor) menor = temp[i][j];
+
+            if (temp[i][j] >= 30.0) alerta++;
+        }
+    }
+
+    printf("\nMatriz de temperaturas:\n");
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 3; j++) {
+            printf("%6.1f ", temp[i][j]);
+        }
+        printf("\n");
+    }
+
+    printf("\nMédia por dia:\n");
+    for (int i = 0; i < 4; i++) {
+        somaDia = 0;
+        for (int j = 0; j < 3; j++) {
+            somaDia += temp[i][j];
+        }
+        printf("Dia %d: %.2f\n", i+1, somaDia/3);
+    }
+
+    printf("\nMédia por horário:\n");
+    for (int j = 0; j < 3; j++) {
+        somaHora = 0;
+        for (int i = 0; i < 4; i++) {
+            somaHora += temp[i][j];
+        }
+        printf("Horário %d: %.2f\n", j+1, somaHora/4);
+    }
+
+    printf("\nMaior temperatura: %.1f\n", maior);
+    printf("Menor temperatura: %.1f\n", menor);
+
+    printf("Temperaturas em estado de alerta (>=30.0): %d\n", alerta);
+
+    return 0;
+}

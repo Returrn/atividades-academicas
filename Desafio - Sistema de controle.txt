@@ -1,0 +1,34 @@
+#include <stdio.h>
+
+int main() {
+    int n_numeros, numero;
+    int positivos = 0, negativos = 0, zeros = 0;
+    int pares = 0, impares = 0;
+
+    printf("Quantos numeros o usuario deseja digitar? ");
+    scanf("%d", &n_numeros);
+
+    for (int i = 1; i <= n_numeros; i++) {
+        printf("Digite o %d°. numero: ", i);
+        scanf("%d", &numero);
+
+        if (numero > 0) {
+            positivos++;
+        } else if (numero < 0) {
+            negativos++;
+        } else {
+            zeros++;
+        }
+
+        if (numero % 2 == 0) {
+            pares++;
+        } else {
+            impares++;
+        }
+    }
+
+    printf("\nPositivos: %d | Negativos: %d | Zeros: %d", positivos, negativos, zeros);
+    printf("\nPares: %d | Impares: %d\n", pares, impares);
+
+    return 0;
+}

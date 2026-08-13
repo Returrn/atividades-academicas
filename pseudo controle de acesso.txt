@@ -1,0 +1,15 @@
+INICIO
+    
+    INTEIRO: senha_digitada
+    
+    ESCREVA("DIGITE A SENHA DE ACESSO: ")
+    LEIA(senha_digitada)
+    
+    ENQUANTO (senha_digitada != 4321) FACA
+        ESCREVA("SENHA INCORRETA! TENTE NOVAMENTE: ")
+        LEIA(senha_digitada)
+    FIMENQUANTO
+    
+    ESCREVA("ACESSO LIBERADO")
+
+FIM

@@ -1,0 +1,34 @@
+#include <stdio.h>
+
+int main() {
+    int Total_Alunos;
+    int aprovados = 0, reprovados = 0;
+    float Nota, media, Total_Notas = 0;
+    
+    printf("Digite a quantidade de alunos na turma: ");
+    scanf("%d", &Total_Alunos);
+    
+    for (int i = 1; i <= Total_Alunos; i++) {
+        printf("Digite a nota do aluno %d: ", i);
+        scanf("%f", &Nota); 
+        Total_Notas += Nota;
+        
+        if (Nota >= 6) {
+        aprovados++; } 
+        else {
+            reprovados++; }
+    }
+ 
+    if (Total_Alunos > 0) {
+        media = Total_Notas / Total_Alunos;
+        printf("\n RESULTADOS \n");
+        printf("Média da turma: %.2f\n", media);
+        printf("Quantidade de alunos aprovados: %d\n", aprovados);
+        printf("Quantidade de alunos reprovados: %d\n", reprovados);
+    } else {
+        printf("\nNenhum aluno foi registrado.\n");
+    }
+
+return 0;
+
+}

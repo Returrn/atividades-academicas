@@ -1,0 +1,21 @@
+#include <stdio.h>
+int main() {
+    int idade = 0;
+    int voto;
+    int facultativo = 0, obrigatório = 0;
+    printf("Digite Sua idade: ");
+    scanf("%d", &idade);
+    if (idade >= 16 && idade <= 17) {
+        printf("O seu voto é facultativo");
+    }
+    else if (idade >= 18 && idade <= 70) {
+        printf("O seu voto é obrigatório");
+    }
+    else if (idade > 70) {
+        printf("O seu voto é facultativo");
+    }
+    else {
+        printf("Você não tem idade para votar");
+    }
+    return 0;
+}

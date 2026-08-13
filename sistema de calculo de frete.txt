@@ -1,0 +1,20 @@
+#include <stdio.h>
+int main() {
+	float peso, valor_frete;
+	printf("Digite o peso do pacote (em kg): ");
+	scanf("%f", &peso);
+
+	if (peso <= 0) {
+		printf("PESO INVALIDO");
+	} else {
+		if (peso <= 1) {
+			valor_frete = 10.00;
+		} else if (peso <= 5) {
+			valor_frete = 20.00;
+		} else {
+			valor_frete = 35.00;
+		}
+		printf("Valor do frete: R$ %.2f", valor_frete);
+	}
+	return 0;
+}

@@ -1,0 +1,198 @@
+﻿Nome: Raul Barbosa Morandi.
+prova
+
+
+
+
+1-
+#include <stdio.h>
+int main() {
+    float salario, novo_salario, diferenca;
+    int tipo;
+
+
+    printf("Digite o salario atual: ");
+    scanf("%f", &salario);
+    printf("Tipo (1-Aumento, 2-Desconto): ");
+    scanf("%d", &tipo);
+
+
+    if (tipo == 1) {
+        diferenca = salario * 0.10;
+        novo_salario = salario + diferenca;
+    } else {
+        diferenca = salario * 0.05;
+        novo_salario = salario - diferenca;
+    }
+
+
+    printf("Diferenca: %.2f\n", diferenca);
+    printf("Novo salario: %.2f\n", novo_salario);
+
+
+    return 0;
+}
+
+
+—-------------------------------
+
+
+2-
+#include <stdio.h>
+int main() {
+    int tipo, horas;
+    float total;
+
+
+    printf("Tipo (1-Moto, 2-Carro, 3-Caminhao): ");
+    scanf("%d", &tipo);
+    printf("Tempo (horas): ");
+    scanf("%d", &horas);
+
+
+    switch(tipo) {
+        case 1: total = horas * 5.00; break;
+        case 2: total = horas * 10.00; break;
+        case 3: total = horas * 20.00; break;
+        default: printf("Tipo invalido!\n"); return 0;
+    }
+
+
+    printf("Total: R$ %.2f\n", total);
+    return 0;
+}
+
+
+—-----------------------------------------------
+
+
+3-  
+#include <stdio.h>
+
+
+int main() {
+    int num = 0, qtd = 0, soma = 0;
+
+
+    while (num >= 0) {
+        printf("Digite um numero (negativo para sair): ");
+        scanf("%d", &num);
+        if (num >= 0) {
+            qtd++;
+            soma += num;
+        }
+    }
+
+
+    printf("Quantidade: %d\n", qtd);
+    printf("Soma: %d\n", soma);
+    return 0;
+}
+
+
+
+
+—----------------------------
+4- 
+
+
+#include <stdio.h>
+
+
+int main() {
+    int num, i;
+    printf("Digite um numero: ");
+    scanf("%d", &num);
+
+
+    for (i = 1; i <= 10; i++) {
+        printf("%d x %d = %d\n", num, i, num * i);
+    }
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+—------------------------------------------
+5-
+
+
+#include stdio.h
+faltam os sinais de menor/maior: 
+deve ser: #include <stdio.h>.
+
+
+print("Digite um numero: ")
+a função correta é printf.
+
+
+scanf("%f", numero);
+ “%f” é para float, mas a variável é int. Além disso, falta o operador “&” . 
+Correto: scanf("%d", &numero);.
+
+
+if (numero % 2 = 0);
+o operador = é atribuição, não comparação. 
+Deve ser ==. Além disso, não deve haver ponto e vírgula logo após o if.
+
+
+printf("Numero impar\n")
+faltava ponto e vírgula no final.
+
+
+
+
+
+
+—-------------------------------------------------------
+
+
+6-   D) = . Justificativa: O operador = é usado para atribuir (receber) um valor.
+
+
+7-    C) temp = num1; 
+      num1 = num2; 
+      num2 = temp;. para trocar valores, precisamos de uma variável auxiliar (temp), senão perde um dos valores no meio da troca
+
+
+08- A) printf (“A media é %f ”, media);  
+Possui aspas, parênteses e a variável após a vírgula corretamente.
+
+
+09- A) Apenas I, II e IV estão corretas. 
+Apenas a III está errada, pois o while não garante a execução.
+
+
+10- C) float.
+ float é o tipo pra números com casas decimais.
+
+
+11- B)2.
+Na divisão entre inteiros (5/2),  a parte decimal é descartada, ficando somente o 2.
+
+
+12- B) if (x >= 10 && x <= 20) .
+Precisa estar entre 10 e 20 ao mesmo tempo, então usa &&.
+
+
+13- C) BC. 
+O código não tem break no case 2,  continuando a execução para o próximo caso.
+
+
+14- A) 7 .
+ Sequência de Fibonacci para 5 termos (0, 1, 1, 2, 3), somados resultam em 7.
+
+
+15- C) Apenas I e II estão corretas. 
+
+
+I. O operador = realiza atribuição de valor à variável.            Verdadeira
+ II. Após a execução da expressão, o valor da variável x passa a ser 5.  Verdadeira
+III. O bloco do if não será executado. Falso
